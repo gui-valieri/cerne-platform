@@ -214,6 +214,31 @@ footer {
 #appShell.app-visible { display:block; }
 #logoutBtn { width:100%; margin-top:18px; padding:12px; background:transparent; color:white; border:1px solid #65748b; border-radius:7px; cursor:pointer; }
 #accountEmail { color:#cbd5e1; font-size:12px; overflow-wrap:anywhere; margin-top:18px; }
+
+/* CERNE 3.0 — camada visual, preservando a lógica original */
+:root{--navy:#101d32;--gold:#c5a66b;--bg:#f4f6fa;--muted:#718096;--border:#e5eaf1}
+html{scroll-behavior:smooth}body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.012em}
+button,input,select{font:inherit}button{transition:background .2s,transform .2s,box-shadow .2s}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(197,166,107,.55);outline-offset:2px}
+aside{width:270px;padding:32px 20px;background:linear-gradient(165deg,#101d32 0%,#152841 70%,#0d1728 100%);box-shadow:8px 0 30px #101d3212;display:flex;flex-direction:column;z-index:5}
+.logo{font-size:34px;letter-spacing:6px}.subtitle{color:#b9c5d5;line-height:1.7;letter-spacing:1.3px;margin-bottom:35px}
+nav{display:grid;gap:7px}nav button{position:relative;margin:0;padding:14px 16px;border:1px solid transparent;border-radius:12px;font-weight:550;letter-spacing:0;display:flex;align-items:center;gap:13px}
+nav button::before{content:'◈';color:#899cb3;font-size:17px;width:20px;text-align:center}nav button[data-page="dashboard"]::before{content:'▦'}nav button[data-page="empresas"]::before{content:'▤'}nav button[data-page="raiox"]::before{content:'◉'}nav button[data-page="tributario"]::before{content:'◇'}nav button[data-page="relatorios"]::before{content:'▧'}nav button[data-page="ia"]::before{content:'✦'}
+nav button:hover,nav button.active{background:linear-gradient(90deg,#2d405a,#233750);color:#f4d69a;border-color:#ffffff14;transform:translateX(2px)}nav button.active::before{color:#e1c28c}
+#accountEmail{margin-top:auto!important;padding-top:25px;border-top:1px solid #ffffff20;line-height:1.5}#logoutBtn{margin-top:12px!important;border-radius:11px!important;border-color:#ffffff38!important}#logoutBtn:hover{background:#ffffff14!important}
+main{margin-left:270px;padding:36px clamp(22px,3.3vw,56px);max-width:1800px}header{margin-bottom:30px;padding:5px 0 22px;border-bottom:1px solid var(--border)}h1{font-size:clamp(25px,2.6vw,34px);font-weight:780;letter-spacing:-1px}h2{font-size:21px;letter-spacing:-.6px;margin-top:0}header .muted{margin-top:6px}.tag{background:#fff;color:#56647a;border:1px solid #e5eaf1;box-shadow:0 3px 14px #101d3208;font-weight:650}
+.hero{padding:clamp(26px,4vw,45px);border-radius:22px;background:radial-gradient(circle at 85% 18%,#c5a66b29,transparent 34%),linear-gradient(115deg,#101d32,#263e5d);box-shadow:0 20px 45px #14253e1c;position:relative;overflow:hidden}
+.hero::after{content:'C';position:absolute;right:35px;top:-100px;font-weight:800;font-size:350px;color:#ffffff07;pointer-events:none}.hero h2{font-size:clamp(25px,3vw,36px);letter-spacing:-1px;margin-bottom:12px}.hero p{color:#d8e1ec;font-size:16px;max-width:530px}.hero .action{position:relative;z-index:1}
+.cards{gap:18px}.card,.panel{border:1px solid var(--border);border-radius:17px;background:#fff;box-shadow:0 6px 24px #10203908}.card{padding:24px;min-height:140px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#c5a66b,#e6d5b3)}.card:hover{transform:translateY(-3px);box-shadow:0 12px 32px #10203914}.card span{font-size:13px;font-weight:600}.card strong{font-size:clamp(20px,2.1vw,29px);letter-spacing:-.8px;overflow-wrap:anywhere}.panel{padding:clamp(22px,2.8vw,32px);margin-bottom:22px}.panel>h2:first-child{margin-bottom:12px}.panel p{color:#5d6b80}.panel strong{color:#172941}
+.grid{gap:20px}label{font-weight:600;color:#41516a;font-size:13px}input:not([type="checkbox"]),select{padding:13px 15px;border:1px solid #d9e1eb;border-radius:11px;background:#fcfdff;min-height:48px;transition:border-color .2s,box-shadow .2s}input:focus,select:focus{border-color:#c5a66b;box-shadow:0 0 0 4px #c5a66b20;outline:none}.action{border-radius:11px;padding:13px 22px;font-weight:700;box-shadow:0 5px 13px #101d3214}.action:hover{transform:translateY(-2px);box-shadow:0 9px 20px #101d3226}.action.gold{background:linear-gradient(135deg,#e6c98f,#c5a66b)}.action.gold:hover{background:linear-gradient(135deg,#f0d9ab,#d4b47a)}
+.bar-track{height:16px;border-radius:20px;background:#edf1f7;margin:12px 0 23px}.bar{border-radius:20px}.revenue{background:linear-gradient(90deg,#142b47,#3b648a)}.expense{background:linear-gradient(90deg,#c5a66b,#ead5a7)}.notice{border-radius:0 11px 11px 0;background:#fbf8f0;border-color:#c5a66b;color:#5b513f}
+#tributario input[type="checkbox"]{accent-color:#b18d50;width:17px;height:17px;vertical-align:middle;margin-right:8px}#tributario label{font-size:15px;font-weight:500}#ia .notice{background:#f5f1e8}#ia ul{padding-left:22px;line-height:2.1;color:#4d5c72}
+#authScreen{background:radial-gradient(circle at 15% 20%,#c5a66b22,transparent 35%),linear-gradient(125deg,#0c1729,#233c5a);padding:24px}.auth-box{width:min(100%,480px);border:1px solid #ffffff55;border-radius:24px;padding:clamp(25px,4vw,42px);box-shadow:0 30px 90px #0005}.auth-box .logo{font-size:43px}.auth-box h2{font-size:27px;letter-spacing:-.8px;margin-top:28px}.auth-box .action{margin-top:24px}.auth-links button{text-underline-offset:3px;font-weight:600}.auth-msg{line-height:1.5}
+footer{margin-top:26px;border-top:1px solid var(--border);padding-top:22px}
+@media(max-width:1150px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){aside{width:100%;height:auto;position:relative;padding:20px;display:block}aside .logo{font-size:28px}.subtitle{margin:5px 0 17px}nav{display:flex;flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;gap:8px;scrollbar-width:thin}nav button{flex:0 0 auto;white-space:nowrap;padding:10px 12px;font-size:13px}nav button:hover,nav button.active{transform:none}#accountEmail{margin-top:8px!important;padding-top:10px}#logoutBtn{width:auto!important;padding:9px 16px!important}main{margin:0;padding:22px 16px}header{gap:12px;align-items:flex-start}.hero{padding:28px 22px}.hero::after{right:-20px;top:-25px;font-size:200px}.grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:18px;min-height:122px}.card strong{font-size:20px}.panel{padding:21px}}
+@media(max-width:480px){.cards{grid-template-columns:1fr}.tag{font-size:11px}.hero .action{width:100%}header{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+@media print{aside,header,.action,footer{display:none!important}main{margin:0;padding:0;max-width:none}.page{display:none!important}#relatorios{display:block!important}.panel{box-shadow:none;border:0}}
 </style>
 </head>
 <body>
@@ -260,7 +285,7 @@ footer {
     <h1>Inteligência Empresarial</h1>
     <div class="muted">Transformando informações em decisões.</div>
   </div>
-  <div class="tag">Versão de testes 2.0</div>
+  <div class="tag">Ambiente demonstrativo</div>
 </header>
 
 <section id="dashboard" class="page active">
