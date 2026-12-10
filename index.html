@@ -1,0 +1,522 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CERNE | Inteligência Fiscal & Empresarial</title>
+<style>
+:root {
+  --navy: #101D32;
+  --gold: #C5A66B;
+  --bg: #F3F5F7;
+  --muted: #64748b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--navy);
+}
+aside {
+  width: 245px;
+  position: fixed;
+  height: 100vh;
+  background: var(--navy);
+  color: white;
+  padding: 28px 18px;
+}
+.logo {
+  font-size: 36px;
+  letter-spacing: 7px;
+  color: var(--gold);
+  font-weight: bold;
+}
+.subtitle {
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin: 8px 0 40px;
+}
+nav button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 7px;
+  background: transparent;
+  border: 0;
+  color: #dce3ed;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 7px;
+  font-size: 14px;
+}
+nav button:hover, nav button.active {
+  background: #253650;
+  color: var(--gold);
+}
+main {
+  margin-left: 245px;
+  padding: 32px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+h1 { font-size: 27px; margin: 0 0 8px; }
+h2 { font-size: 19px; }
+p { line-height: 1.6; }
+.muted { color: var(--muted); font-size: 14px; }
+.tag {
+  background: #e8edf4;
+  padding: 9px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+.hero {
+  background: linear-gradient(120deg, #101D32, #253c58);
+  color: white;
+  padding: 30px;
+  border-radius: 14px;
+  margin-bottom: 24px;
+}
+.hero h2 {
+  color: var(--gold);
+  font-size: 25px;
+  margin-top: 0;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.card, .panel {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #e3e8ef;
+}
+.card span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.card strong {
+  display: block;
+  font-size: 23px;
+  margin-top: 14px;
+}
+.panel { margin-bottom: 22px; }
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 15px;
+  background: white;
+}
+.action {
+  background: var(--navy);
+  color: white;
+  border: 0;
+  padding: 13px 22px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin-top: 18px;
+}
+.action:hover { background: #253c58; }
+.gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+.page { display: none; }
+.page.active { display: block; }
+.bar-track {
+  height: 23px;
+  background: #edf1f5;
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 10px 0 20px;
+}
+.bar {
+  height: 100%;
+  width: 0;
+  transition: width .4s;
+}
+.revenue { background: #253c58; }
+.expense { background: var(--gold); }
+.notice {
+  background: #f8f5ee;
+  border-left: 4px solid var(--gold);
+  padding: 16px;
+  margin: 15px 0;
+  line-height: 1.6;
+}
+footer {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 15px 0;
+}
+@media(max-width: 1050px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+}
+@media(max-width: 700px) {
+  aside {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 20px;
+  }
+  .subtitle { margin-bottom: 20px; }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  nav button { width: auto; padding: 10px; }
+  main { margin: 0; padding: 18px; }
+  .grid, .cards { grid-template-columns: 1fr; }
+  header { flex-wrap: wrap; }
+}
+@media print {
+  aside, header, .action, footer { display: none; }
+  main { margin: 0; padding: 0; }
+  .page { display: none !important; }
+  #relatorios { display: block !important; }
+  .panel { border: 0; }
+}
+</style>
+</head>
+<body>
+
+<aside>
+  <div class="logo">CERNE</div>
+  <div class="subtitle">INTELIGÊNCIA FISCAL & EMPRESARIAL</div>
+  <nav>
+    <button class="active" data-page="dashboard">Visão Geral</button>
+    <button data-page="empresas">Minha Empresa</button>
+    <button data-page="raiox">Raio-X Empresarial</button>
+    <button data-page="tributario">Diagnóstico Tributário</button>
+    <button data-page="relatorios">Relatórios</button>
+    <button data-page="ia">CERNE AI</button>
+  </nav>
+</aside>
+
+<main>
+<header>
+  <div>
+    <h1>Inteligência Empresarial</h1>
+    <div class="muted">Transformando informações em decisões.</div>
+  </div>
+  <div class="tag">Versão demonstrativa 1.0</div>
+</header>
+
+<section id="dashboard" class="page active">
+  <div class="hero">
+    <h2>Bem-vindo à CERNE</h2>
+    <p>Informação que gera clareza.
+    Inteligência que orienta decisões.</p>
+    <button class="action gold" onclick="showPage('raiox')">
+      Iniciar análise empresarial
+    </button>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <span>Faturamento</span>
+      <strong id="receitaCard">—</strong>
+    </div>
+    <div class="card">
+      <span>Despesas operacionais</span>
+      <strong id="despesaCard">—</strong>
+    </div>
+    <div class="card">
+      <span>Resultado operacional</span>
+      <strong id="resultadoCard">—</strong>
+    </div>
+    <div class="card">
+      <span>Margem operacional</span>
+      <strong id="margemCard">—</strong>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Desempenho financeiro</h2>
+    <label id="receitaLabel">Receitas</label>
+    <div class="bar-track">
+      <div class="bar revenue" id="receitaBar"></div>
+    </div>
+    <label id="despesaLabel">Despesas</label>
+    <div class="bar-track">
+      <div class="bar expense" id="despesaBar"></div>
+    </div>
+    <p class="muted">Comparação dos valores do período informado.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Resumo empresarial</h2>
+    <p id="diagnostico"></p>
+    <p class="muted">Indicadores simplificados para fins demonstrativos.</p>
+  </div>
+</section>
+
+<section id="empresas" class="page">
+  <div class="panel">
+    <h2>Cadastro da empresa</h2>
+    <p class="muted">Utilize somente informações fictícias nesta versão.</p>
+    <div class="grid">
+      <div>
+        <label for="empresa">Razão social</label>
+        <input id="empresa" value="Empresa Demonstrativa">
+      </div>
+      <div>
+        <label for="cnpj">CNPJ fictício</label>
+        <input id="cnpj" placeholder="00.000.000/0000-00">
+      </div>
+      <div>
+        <label for="atividade">Atividade principal</label>
+        <input id="atividade" placeholder="Ex.: Comércio varejista">
+      </div>
+      <div>
+        <label for="regime">Regime tributário</label>
+        <select id="regime">
+          <option>Não informado</option>
+          <option>Simples Nacional</option>
+          <option>Lucro Presumido</option>
+          <option>Lucro Real</option>
+          <option>MEI</option>
+        </select>
+      </div>
+    </div>
+    <button class="action" onclick="salvarEmpresa()">
+      Aplicar dados
+    </button>
+    <p id="empresaStatus" role="status" class="muted"></p>
+  </div>
+</section>
+
+<section id="raiox" class="page">
+  <div class="panel">
+    <h2>Raio-X Empresarial</h2>
+    <p>Informe os valores de um mesmo período para gerar os indicadores.</p>
+    <form id="financeiro">
+      <div class="grid">
+        <div>
+          <label for="periodo">Período de análise</label>
+          <input type="month" id="periodo" value="2026-11" required>
+        </div>
+        <div>
+          <label for="receita">Receita operacional líquida (R$)</label>
+          <input type="number" id="receita" value="85000" min="0" step="0.01" required>
+        </div>
+        <div>
+          <label for="fixas">Despesas e custos fixos (R$)</label>
+          <input type="number" id="fixas" value="28000" min="0" step="0.01" required>
+        </div>
+        <div>
+          <label for="variaveis">Despesas e custos variáveis (R$)</label>
+          <input type="number" id="variaveis" value="34500" min="0" step="0.01" required>
+        </div>
+      </div>
+      <button class="action" type="submit">Gerar diagnóstico</button>
+    </form>
+    <div class="notice">
+      Não duplique custos ou despesas. O resultado calculado
+      é operacional e simplificado, não representa necessariamente
+      lucro líquido ou saldo de caixa.
+    </div>
+  </div>
+</section>
+
+<section id="tributario" class="page">
+  <div class="panel">
+    <h2>Diagnóstico Tributário</h2>
+    <p>Regime informado: <strong id="regimeAtual">Não informado</strong></p>
+    <h2>Preparação para a Reforma Tributária</h2>
+    <p>Checklist preliminar de pontos para revisão:</p>
+    <p><label><input type="checkbox" style="width:auto"> Revisar cadastro de produtos e serviços.</label></p>
+    <p><label><input type="checkbox" style="width:auto"> Avaliar adequações do ERP.</label></p>
+    <p><label><input type="checkbox" style="width:auto"> Verificar impactos nos preços e margens.</label></p>
+    <p><label><input type="checkbox" style="width:auto"> Revisar processos de emissão fiscal.</label></p>
+    <p><label><input type="checkbox" style="width:auto"> Validar obrigações e regras com o contador.</label></p>
+    <div class="notice">
+      Esta seção é um checklist educacional. Não realiza
+      apuração de tributos nem determina o regime tributário ideal.
+    </div>
+  </div>
+</section>
+
+<section id="relatorios" class="page">
+  <div class="panel">
+    <div class="logo" style="color:#101D32">CERNE</div>
+    <h2>Relatório de Inteligência Empresarial</h2>
+    <div id="conteudoRelatorio"></div>
+    <div class="notice">
+      Relatório demonstrativo baseado nos dados informados.
+      Não constitui parecer contábil ou tributário.
+    </div>
+    <button class="action" onclick="window.print()">
+      Imprimir / Salvar em PDF
+    </button>
+  </div>
+</section>
+
+<section id="ia" class="page">
+  <div class="panel">
+    <h2>CERNE AI</h2>
+    <p>Inteligência artificial aplicada à gestão empresarial.</p>
+    <div class="notice">
+      Módulo em desenvolvimento. A integração com inteligência
+      artificial será implementada em uma etapa futura.
+    </div>
+    <p>Funcionalidades planejadas:</p>
+    <ul>
+      <li>Assistente sobre Reforma Tributária.</li>
+      <li>Interpretação de indicadores financeiros.</li>
+      <li>Análise de documentos empresariais.</li>
+      <li>Planos de ação personalizados.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  CERNE — Inteligência Fiscal & Empresarial |
+  Protótipo demonstrativo. Dados não armazenados permanentemente.
+</footer>
+</main>
+
+<script>
+const el = id => document.getElementById(id);
+
+const moeda = valor => valor.toLocaleString('pt-BR', {
+  style: 'currency',
+  currency: 'BRL'
+});
+
+let empresa = {
+  nome: 'Empresa Demonstrativa',
+  regime: 'Não informado'
+};
+
+let dados = {};
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.toggle('active', p.id === id);
+  });
+  document.querySelectorAll('nav button').forEach(b => {
+    b.classList.toggle('active', b.dataset.page === id);
+  });
+  if (id === 'relatorios') atualizarRelatorio();
+}
+
+document.querySelectorAll('nav button').forEach(b => {
+  b.addEventListener('click', () => showPage(b.dataset.page));
+});
+
+function salvarEmpresa() {
+  empresa.nome = el('empresa').value.trim() || 'Empresa Demonstrativa';
+  empresa.regime = el('regime').value;
+  el('regimeAtual').textContent = empresa.regime;
+  el('empresaStatus').textContent =
+    'Dados aplicados nesta sessão. Não foram enviados a um servidor.';
+  atualizarRelatorio();
+}
+
+function calcular() {
+  if (!el('financeiro').checkValidity()) return false;
+
+  const receita = Number(el('receita').value);
+  const fixas = Number(el('fixas').value);
+  const variaveis = Number(el('variaveis').value);
+  const despesas = fixas + variaveis;
+  const resultado = receita - despesas;
+  const margem = receita > 0 ? resultado / receita * 100 : null;
+
+  dados = {
+    receita, fixas, variaveis, despesas, resultado, margem,
+    periodo: el('periodo').value
+  };
+
+  el('receitaCard').textContent = moeda(receita);
+  el('despesaCard').textContent = moeda(despesas);
+  el('resultadoCard').textContent = moeda(resultado);
+  el('margemCard').textContent = margem === null
+    ? 'Não aplicável'
+    : margem.toFixed(2).replace('.', ',') + '%';
+
+  const max = Math.max(receita, despesas, 1);
+
+  el('receitaBar').style.width = receita / max * 100 + '%';
+  el('despesaBar').style.width = despesas / max * 100 + '%';
+  el('receitaLabel').textContent = 'Receitas: ' + moeda(receita);
+  el('despesaLabel').textContent = 'Despesas: ' + moeda(despesas);
+
+  let resumo;
+
+  if (resultado > 0) {
+    resumo = 'A empresa apresenta resultado operacional positivo no período informado. Recomenda-se acompanhar a evolução das receitas, custos e despesas.';
+  } else if (resultado < 0) {
+    resumo = 'A empresa apresenta resultado operacional negativo. Recomenda-se investigar os custos, despesas e formação de preços.';
+  } else {
+    resumo = 'As receitas e despesas informadas estão equilibradas, sem resultado operacional positivo no período.';
+  }
+
+  el('diagnostico').textContent = resumo;
+  dados.resumo = resumo;
+  atualizarRelatorio();
+  return true;
+}
+
+function atualizarRelatorio() {
+  const area = el('conteudoRelatorio');
+  area.replaceChildren();
+
+  if (dados.receita === undefined) return;
+
+  const linhas = [
+    ['Empresa', empresa.nome],
+    ['Período', dados.periodo],
+    ['Regime tributário informado', empresa.regime],
+    ['Receita operacional líquida', moeda(dados.receita)],
+    ['Custos e despesas fixos', moeda(dados.fixas)],
+    ['Custos e despesas variáveis', moeda(dados.variaveis)],
+    ['Total de despesas', moeda(dados.despesas)],
+    ['Resultado operacional', moeda(dados.resultado)],
+    ['Margem operacional', dados.margem === null
+      ? 'Não aplicável'
+      : dados.margem.toFixed(2).replace('.', ',') + '%'],
+    ['Diagnóstico', dados.resumo]
+  ];
+
+  linhas.forEach(([titulo, valor]) => {
+    const p = document.createElement('p');
+    const strong = document.createElement('strong');
+    strong.textContent = titulo + ': ';
+    p.append(strong, document.createTextNode(valor));
+    area.appendChild(p);
+  });
+}
+
+el('financeiro').addEventListener('submit', event => {
+  event.preventDefault();
+  if (calcular()) showPage('dashboard');
+});
+
+calcular();
+</script>
+</body>
+</html>
