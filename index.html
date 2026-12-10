@@ -198,9 +198,46 @@ footer {
   #relatorios { display: block !important; }
   .panel { border: 0; }
 }
+
+/* CERNE V2 - autenticacao */
+#authScreen { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; background:linear-gradient(135deg,#101D32,#253c58); }
+.auth-box { width:min(100%,450px); background:#fff; border-radius:16px; padding:34px; box-shadow:0 18px 60px #0003; }
+.auth-box .logo { margin-bottom:8px; }
+.auth-box h2 { margin:18px 0 8px; }
+.auth-box label { margin-top:14px; }
+.auth-box .action { width:100%; }
+.auth-links { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; margin-top:16px; }
+.auth-links button { border:0; background:none; color:#253c58; text-decoration:underline; cursor:pointer; padding:4px; }
+.auth-msg { min-height:24px; font-size:13px; margin-top:14px; overflow-wrap:anywhere; }
+.auth-hidden { display:none !important; }
+#appShell { display:none; }
+#appShell.app-visible { display:block; }
+#logoutBtn { width:100%; margin-top:18px; padding:12px; background:transparent; color:white; border:1px solid #65748b; border-radius:7px; cursor:pointer; }
+#accountEmail { color:#cbd5e1; font-size:12px; overflow-wrap:anywhere; margin-top:18px; }
 </style>
 </head>
 <body>
+<div id="authScreen">
+  <div class="auth-box">
+    <div class="logo">CERNE</div>
+    <div class="muted">INTELIGÊNCIA FISCAL & EMPRESARIAL</div>
+    <h2 id="authTitle">Entrar na CERNE</h2>
+    <p class="muted" id="authSubtitle">Acesse sua área empresarial.</p>
+    <form id="authForm">
+      <div id="nameGroup" class="auth-hidden"><label for="authName">Nome</label><input id="authName" autocomplete="name" maxlength="120"></div>
+      <label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email" required>
+      <div id="passwordGroup"><label for="authPassword">Senha</label><input id="authPassword" type="password" autocomplete="current-password" minlength="12" required></div>
+      <button class="action gold" id="authSubmit" type="submit">Entrar</button>
+    </form>
+    <div id="authMessage" class="auth-msg" role="status" aria-live="polite"></div>
+    <div class="auth-links">
+      <button type="button" id="toggleSignup">Criar conta</button>
+      <button type="button" id="toggleReset">Esqueci minha senha</button>
+    </div>
+    <p class="muted" style="font-size:12px">Versão de testes. Não utilize dados empresariais reais.</p>
+  </div>
+</div>
+<div id="appShell">
 
 <aside>
   <div class="logo">CERNE</div>
@@ -213,6 +250,8 @@ footer {
     <button data-page="relatorios">Relatórios</button>
     <button data-page="ia">CERNE AI</button>
   </nav>
+  <div id="accountEmail"></div>
+  <button id="logoutBtn" type="button">Sair da conta</button>
 </aside>
 
 <main>
@@ -221,7 +260,7 @@ footer {
     <h1>Inteligência Empresarial</h1>
     <div class="muted">Transformando informações em decisões.</div>
   </div>
-  <div class="tag">Versão demonstrativa 1.0</div>
+  <div class="tag">Versão de testes 2.0</div>
 </header>
 
 <section id="dashboard" class="page active">
@@ -394,12 +433,103 @@ footer {
 
 <footer>
   CERNE — Inteligência Fiscal & Empresarial |
-  Protótipo demonstrativo. Dados não armazenados permanentemente.
+  Versão de testes 2.0. Dados de teste podem ser armazenados no Supabase.
 </footer>
 </main>
+</div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 const el = id => document.getElementById(id);
+// Configuracao publica: preencha apenas a chave sb_publishable_... no GitHub.
+const SUPABASE_URL = 'https://ckodsgjmqdwadxbweitw.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_X36Zgln5ZRTxcT6MtTEI7g_wRj5Qo0k';
+const isConfigured = SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_');
+const sb = isConfigured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+let authMode = 'login';
+let currentUser = null;
+let currentEmpresaId = null;
+function authMessage(msg, error=false) { el('authMessage').textContent=msg; el('authMessage').style.color=error?'#b91c1c':'#166534'; }
+function setAuthMode(mode) {
+  authMode=mode;
+  el('authForm').reset(); authMessage('');
+  el('nameGroup').classList.toggle('auth-hidden',mode!=='signup');
+  el('passwordGroup').classList.toggle('auth-hidden',mode==='reset');
+  el('authPassword').required=mode!=='reset';
+  el('authPassword').autocomplete=mode==='signup'?'new-password':'current-password';
+  el('authTitle').textContent=mode==='signup'?'Criar conta':mode==='reset'?'Recuperar senha':'Entrar na CERNE';
+  el('authSubmit').textContent=mode==='signup'?'Cadastrar':mode==='reset'?'Enviar link':'Entrar';
+  el('toggleSignup').textContent=mode==='login'?'Criar conta':'Voltar ao login';
+  el('toggleReset').textContent=mode==='reset'?'Voltar ao login':'Esqueci minha senha';
+}
+function showAuth(user) {
+  currentUser=user;
+  el('authScreen').style.display=user?'none':'flex';
+  el('appShell').classList.toggle('app-visible',!!user);
+  el('accountEmail').textContent=user?.email||'';
+  if(!user) {currentEmpresaId=null; empresa={nome:'Empresa Demonstrativa',regime:'Não informado'}; dados={};}
+}
+el('toggleSignup').addEventListener('click',()=>setAuthMode(authMode==='login'?'signup':'login'));
+el('toggleReset').addEventListener('click',()=>setAuthMode(authMode==='reset'?'login':'reset'));
+el('authForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!sb) return authMessage('Configure a chave publicável do Supabase no arquivo index.html.',true);
+  const email=el('authEmail').value.trim();
+  const password=el('authPassword').value;
+  const btn=el('authSubmit'); btn.disabled=true;
+  try {
+    if(authMode==='signup') {
+      const {data,error}=await sb.auth.signUp({email,password,options:{data:{nome:el('authName').value.trim()},emailRedirectTo:location.origin+location.pathname}});
+      if(error) throw error;
+      authMessage(data.session?'Cadastro concluído.':'Verifique sua caixa de e-mail e confirme o cadastro antes de entrar.');
+    } else if(authMode==='reset') {
+      const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+      if(error) throw error;
+      authMessage('Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha.');
+    } else {
+      const {error}=await sb.auth.signInWithPassword({email,password});
+      if(error) throw error;
+      authMessage('Login realizado.');
+    }
+  } catch(err) {authMessage('Não foi possível concluir: '+(err.message||'erro desconhecido'),true);}
+  finally {btn.disabled=false;}
+});
+el('logoutBtn').addEventListener('click',async()=>{
+  if(sb) {const {error}=await sb.auth.signOut(); if(error) return alert('Não foi possível sair: '+error.message);}
+  showAuth(null); setAuthMode('login');
+});
+async function carregarEmpresa() {
+  if(!sb||!currentUser)return;
+  const {data,error}=await sb.from('empresas').select('id,razao_social,cnpj,atividade,regime_tributario').order('created_at',{ascending:true}).limit(1);
+  if(error){el('empresaStatus').textContent='Erro ao consultar empresa: '+error.message;return;}
+  if(data?.length){const e=data[0];currentEmpresaId=e.id;empresa.nome=e.razao_social;empresa.regime=e.regime_tributario;
+    el('empresa').value=e.razao_social;el('cnpj').value=e.cnpj||'';el('atividade').value=e.atividade||'';el('regime').value=e.regime_tributario;el('regimeAtual').textContent=e.regime_tributario;
+    await carregarFinanceiro();
+  }
+}
+async function carregarFinanceiro(){
+  if(!currentEmpresaId)return;
+  const {data,error}=await sb.from('financeiro').select('periodo,receita,custos_fixos,custos_variaveis').eq('empresa_id',currentEmpresaId).order('periodo',{ascending:false}).limit(1);
+  if(error)return console.warn('Consulta financeira falhou:',error.message);
+  if(data?.length){const f=data[0];el('periodo').value=f.periodo.slice(0,7);el('receita').value=f.receita;el('fixas').value=f.custos_fixos;el('variaveis').value=f.custos_variaveis;calcular();}
+}
+async function initializeAuth(){
+  if(!sb){authMessage('Antes de publicar, substitua sb_publishable_X36Zgln5ZRTxcT6MtTEI7g_wRj5Qo0k pela chave sb_publishable_... no GitHub.',true);return;}
+  const {data,error}=await sb.auth.getSession();
+  if(error) authMessage(error.message,true);
+  showAuth(data?.session?.user||null);
+  if(data?.session?.user)await carregarEmpresa();
+  sb.auth.onAuthStateChange((event,session)=>{
+    if(event==='PASSWORD_RECOVERY'){
+      const newPassword=prompt('Digite uma nova senha (mínimo de 12 caracteres):');
+      if(newPassword&&newPassword.length>=12)sb.auth.updateUser({password:newPassword}).then(({error})=>alert(error?'Erro: '+error.message:'Senha atualizada.'));
+      else if(newPassword)alert('A senha deve ter no mínimo 12 caracteres.');
+    }
+    if(event==='SIGNED_IN'&&session?.user?.id!==currentUser?.id){showAuth(session.user);setTimeout(()=>carregarEmpresa(),0);}
+    if(event==='SIGNED_OUT')showAuth(null);
+  });
+}
+
 
 const moeda = valor => valor.toLocaleString('pt-BR', {
   style: 'currency',
@@ -427,12 +557,17 @@ document.querySelectorAll('nav button').forEach(b => {
   b.addEventListener('click', () => showPage(b.dataset.page));
 });
 
-function salvarEmpresa() {
+async function salvarEmpresa() {
   empresa.nome = el('empresa').value.trim() || 'Empresa Demonstrativa';
   empresa.regime = el('regime').value;
   el('regimeAtual').textContent = empresa.regime;
-  el('empresaStatus').textContent =
-    'Dados aplicados nesta sessão. Não foram enviados a um servidor.';
+  if(!sb||!currentUser) return;
+  const registro={razao_social:empresa.nome,cnpj:el('cnpj').value.trim()||null,atividade:el('atividade').value.trim()||null,regime_tributario:empresa.regime};
+  const operacao=currentEmpresaId?sb.from('empresas').update(registro).eq('id',currentEmpresaId).select('id').single():sb.from('empresas').insert({...registro,user_id:currentUser.id}).select('id').single();
+  const {data,error}=await operacao;
+  if(error){el('empresaStatus').textContent='Erro ao salvar: '+error.message;return;}
+  currentEmpresaId=data.id;
+  el('empresaStatus').textContent='Empresa salva no Supabase.';
   atualizarRelatorio();
 }
 
@@ -511,12 +646,18 @@ function atualizarRelatorio() {
   });
 }
 
-el('financeiro').addEventListener('submit', event => {
+el('financeiro').addEventListener('submit', async event => {
   event.preventDefault();
-  if (calcular()) showPage('dashboard');
+  if(!calcular())return;
+  if(!currentEmpresaId){alert('Cadastre e salve sua empresa antes de registrar uma análise.');showPage('empresas');return;}
+  const registro={empresa_id:currentEmpresaId,periodo:el('periodo').value+'-01',receita:Number(el('receita').value),custos_fixos:Number(el('fixas').value),custos_variaveis:Number(el('variaveis').value)};
+  const {error}=await sb.from('financeiro').upsert(registro,{onConflict:'empresa_id,periodo'});
+  if(error){alert('O cálculo foi realizado, mas não foi salvo: '+error.message);return;}
+  showPage('dashboard');
 });
 
 calcular();
+initializeAuth();
 </script>
 </body>
 </html>
