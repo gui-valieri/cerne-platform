@@ -1,18 +1,467 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Guia introdutório CERNE sobre a Reforma Tributária do Consumo, CBS, IBS e preparação empresarial para 2027–2033.">
-<title>Reforma Tributária na Prática | CERNE</title>
-<style>
-:root{--navy:#101d32;--gold:#c5a66b;--ink:#17253a;--light:#f3f5f7}*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--light);line-height:1.6}a{color:inherit}header{background:var(--navy);color:white;padding:20px max(20px,calc((100vw - 1080px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-weight:800;letter-spacing:5px;font-size:27px;color:var(--gold);text-decoration:none}.brand small{display:block;font-size:9px;letter-spacing:1.3px;color:white}.top{font-size:13px;color:#d9e0e8}.hero{background:linear-gradient(120deg,#101d32,#243c58);color:white;padding:65px 20px}.wrap{max-width:1080px;margin:auto}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:2px;font-weight:bold;font-size:12px}h1{font-size:clamp(35px,5vw,58px);line-height:1.08;margin:16px 0 22px}h1 em{font-style:normal;color:var(--gold)}.lead{font-size:18px;color:#e1e7ef;max-width:600px}.hero img{width:100%;border-radius:14px;box-shadow:0 20px 60px #0006;display:block}.price{font-size:38px;font-weight:800;margin:24px 0 10px;color:var(--gold)}.cta{display:inline-block;background:var(--gold);color:var(--navy);text-decoration:none;font-weight:800;padding:16px 27px;border-radius:9px;text-align:center;transition:transform .2s}.cta:hover{transform:translateY(-2px)}.fine{font-size:13px;color:#cbd5e1;margin:12px 0}.section{padding:64px 20px}.section h2{font-size:30px;margin:0 0 14px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}.card{background:white;border:1px solid #e1e6ed;padding:24px;border-radius:12px}.card strong{display:block;font-size:18px;margin-bottom:8px}.card p{margin:0;color:#53637a}.details{background:white}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:35px}.check{padding-left:20px}.check li{margin-bottom:10px}.notice{background:#f9f5ec;border-left:4px solid var(--gold);padding:18px;border-radius:4px}.buy{background:var(--navy);color:white;text-align:center}.buy h2{color:white}.buy p{color:#e1e7ef}.buy .price{margin:10px}.footer{padding:28px 20px;text-align:center;font-size:12px;color:#69778b}@media(max-width:750px){header{padding:16px 20px}.hero{padding:40px 20px}.hero-grid,.detailgrid{grid-template-columns:1fr}.hero img{max-width:580px}.cards{grid-template-columns:1fr}.section{padding:42px 20px}.top{display:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reforma Tributária na Prática: guia introdutório da CERNE sobre IBS, CBS e a transição tributária.">
+  <title>Reforma Tributária na Prática | CERNE</title>
+
+  <style>
+    :root {
+      --navy: #101d32;
+      --navy-light: #1c3049;
+      --gold: #c5a66b;
+      --white: #ffffff;
+      --muted: #bdc8d5;
+      --background: #f3f5f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--navy);
+      background: var(--background);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    header {
+      background: var(--navy);
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      padding: 20px 0;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--gold);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 5px;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      color: white;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+    }
+
+    .slogan {
+      color: #e0e5eb;
+      font-size: 13px;
+      text-align: right;
+    }
+
+    .hero {
+      background: linear-gradient(125deg, #101d32, #213751);
+      color: white;
+      padding: 85px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+      margin-bottom: 24px;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .hero-description {
+      color: #d6dfeb;
+      font-size: 18px;
+      max-width: 570px;
+      margin-bottom: 28px;
+    }
+
+    .price {
+      color: var(--gold);
+      font-size: 43px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 16px 32px;
+      background: var(--gold);
+      color: var(--navy);
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: bold;
+      text-align: center;
+      transition: transform .2s, background .2s;
+    }
+
+    .button:hover {
+      background: #dfbf83;
+      transform: translateY(-2px);
+    }
+
+    .secure-note {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 14px;
+    }
+
+    /* CORREÇÃO PRINCIPAL DA CAPA */
+    .cover-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .cover-image {
+      display: block;
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      max-height: 510px;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 22px 55px rgba(0,0,0,.35);
+    }
+
+    section.content {
+      padding: 80px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(28px, 4vw, 38px);
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: #607086;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e3e8ee;
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .card-icon {
+      color: #aa874b;
+      font-size: 27px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #5c697b;
+      font-size: 15px;
+    }
+
+    .audience {
+      background: white;
+    }
+
+    .audience-box {
+      max-width: 760px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .audience-box h2 {
+      font-size: 34px;
+      margin-bottom: 20px;
+    }
+
+    .audience-box p {
+      color: #526174;
+      font-size: 17px;
+    }
+
+    .offer {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .offer h2 {
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .offer p {
+      color: #d6dfeb;
+      margin-bottom: 20px;
+    }
+
+    .offer .price {
+      margin-bottom: 25px;
+    }
+
+    footer {
+      background: #0b1627;
+      color: #aebaca;
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--gold);
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        padding: 55px 0;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        text-align: center;
+      }
+
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cover-image {
+        max-width: 290px;
+        max-height: none;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .slogan {
+        display: none;
+      }
+
+      .button {
+        width: 100%;
+        max-width: 360px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header><a class="brand" href="/">CERNE<small>INTELIGÊNCIA FISCAL &amp; EMPRESARIAL</small></a><span class="top">Informação que gera clareza. Inteligência que orienta decisões.</span></header>
-<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Guia digital introdutório • Edição 1.1</div><h1>Reforma Tributária <em>na Prática</em></h1><p class="lead">Entenda os conceitos essenciais da Reforma Tributária do Consumo e organize os primeiros passos de preparação da sua empresa para 2027–2033.</p><div class="price">R$ 29,90</div><a class="cta" href="https://pay.kiwify.com.br/kOolkgt" rel="noopener noreferrer">Comprar e-book por R$ 29,90</a><p class="fine">Pagamento único • Arquivo digital em PDF • Entrega pela Kiwify</p></div><img src="capa-cerne.png" alt="Capa do e-book CERNE Reforma Tributária na Prática" width="1536" height="1024"></div></section>
-<section class="section"><div class="wrap"><div class="eyebrow">O que você vai encontrar</div><h2>Um ponto de partida para entender as mudanças</h2><p>Material de leitura rápida, voltado a empresários, gestores e profissionais das áreas fiscal e contábil.</p><div class="cards"><div class="card"><strong>IBS, CBS e Imposto Seletivo</strong><p>Introdução aos principais tributos previstos no novo modelo.</p></div><div class="card"><strong>Cronograma de transição</strong><p>Visão geral das etapas de implementação até 2033.</p></div><div class="card"><strong>Preparação empresarial</strong><p>Checklist e plano inicial de organização para os próximos 30 dias.</p></div></div></div></section>
-<section class="section details"><div class="wrap detailgrid"><div><div class="eyebrow">Sobre o material</div><h2>Conteúdo direto e acessível</h2><p>Este e-book introdutório possui <strong>5 páginas</strong>, incluindo uma página de atualização e referências. Foi pensado para ajudar você a identificar assuntos que merecem atenção e aprofundamento.</p><ul class="check"><li>Conceitos básicos da reforma</li><li>Visão geral da transição</li><li>Pontos de atenção para a gestão</li><li>Checklist de preparação</li><li>Referências para consulta</li></ul></div><div><div class="notice"><strong>Informação importante</strong><p>Este é um material educacional introdutório. Não oferece simulação individualizada, cálculo de tributos, parecer jurídico ou recomendação de regime tributário. As regras podem ser atualizadas e devem ser verificadas em fontes oficiais e com profissionais habilitados.</p></div><p><strong>Formato:</strong> PDF digital.</p><p><strong>Acesso:</strong> disponibilizado na área de membros da Kiwify após a confirmação do pagamento.</p><p><strong>Marca:</strong> CERNE — Inteligência Fiscal &amp; Empresarial.</p></div></div></section>
-<section class="section buy"><div class="wrap"><div class="eyebrow">Comece por aqui</div><h2>Reforma Tributária na Prática</h2><p>Guia introdutório em PDF para compreender os conceitos e planejar os próximos passos.</p><div class="price">R$ 29,90</div><a class="cta" href="https://pay.kiwify.com.br/kOolkgt" rel="noopener noreferrer">Ir para pagamento seguro</a><p class="fine">Você será direcionado ao checkout da Kiwify.</p></div></section>
-<footer class="footer">© 2026 CERNE — Inteligência Fiscal &amp; Empresarial. Material informativo, não substitui orientação profissional.</footer>
-</body></html>
+
+  <header>
+    <div class="container header-content">
+      <div>
+        <div class="brand">CERNE</div>
+        <div class="brand-subtitle">
+          INTELIGÊNCIA FISCAL &amp; EMPRESARIAL
+        </div>
+      </div>
+
+      <div class="slogan">
+        Informação que gera clareza.<br>
+        Inteligência que orienta decisões.
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div>
+          <div class="eyebrow">
+            Guia digital introdutório • Edição 1.1
+          </div>
+
+          <h1>
+            Reforma Tributária<br>
+            <span>na Prática</span>
+          </h1>
+
+          <p class="hero-description">
+            Entenda os conceitos essenciais da Reforma
+            Tributária do Consumo e organize os primeiros
+            passos de preparação da sua empresa para
+            o período de transição.
+          </p>
+
+          <div class="price">R$ 29,90</div>
+
+          <a
+            class="button"
+            href="https://pay.kiwify.com.br/kOolkgt"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Quero adquirir meu e-book
+          </a>
+
+          <p class="secure-note">
+            Pagamento processado pela Kiwify.
+            Produto digital em PDF.
+          </p>
+        </div>
+
+        <div class="cover-area">
+          <img
+            class="cover-image"
+            src="./capa-cerne.png"
+            alt="Capa do e-book Reforma Tributária na Prática da CERNE"
+            loading="eager"
+          >
+        </div>
+
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>O que você encontrará no guia?</h2>
+          <p>
+            Uma introdução organizada para compreender
+            os principais conceitos da reforma.
+          </p>
+        </div>
+
+        <div class="cards">
+
+          <article class="card">
+            <div class="card-icon">01</div>
+            <h3>Entenda IBS e CBS</h3>
+            <p>
+              Conheça os conceitos básicos dos tributos
+              que integram o novo modelo de tributação
+              sobre o consumo.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">02</div>
+            <h3>Transição tributária</h3>
+            <p>
+              Tenha uma visão introdutória do cronograma
+              de implementação e dos períodos de transição.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">03</div>
+            <h3>Checklist empresarial</h3>
+            <p>
+              Consulte pontos de atenção para começar
+              a organizar processos, informações
+              e planejamento interno.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="content audience">
+      <div class="container audience-box">
+        <h2>Para quem é este e-book?</h2>
+        <p>
+          Empresários, gestores, contadores,
+          profissionais fiscais e pessoas que desejam
+          compreender os fundamentos da Reforma
+          Tributária do Consumo.
+        </p>
+      </div>
+    </section>
+
+    <section class="offer">
+      <div class="container">
+        <h2>Comece a entender a reforma</h2>
+        <p>
+          Adquira o guia digital introdutório da CERNE.
+        </p>
+
+        <div class="price">R$ 29,90</div>
+
+        <a
+          class="button"
+          href="https://pay.kiwify.com.br/kOolkgt"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Comprar agora
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      <strong>CERNE</strong> — Inteligência Fiscal &amp; Empresarial
+    </p>
+    <p>
+      Material educativo e introdutório.
+      Não substitui orientação contábil ou jurídica
+      individualizada.
+    </p>
+    <p>© 2026 CERNE. Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>
